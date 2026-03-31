@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>触るな危険（スマホ完全版）</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+    touch-action: none;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-top: 20px;
+  }
+
+  input {
+    width: 80%;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 20px;
+  }
+
+  #btn {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    padding: 16px 26px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+  }
+
+  #result {
+    margin-top: 40px;
+    font-size: 22px;
+    padding: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>触るな危険（スマホ完全版）</h1>
+
+<input id="name" placeholder="名前入れろ">
+
+<button id="btn" onclick="roast()">押すな</button>
+
+<div id="result"></div>
+
+<script>
+const roasts = [
+  "存在がバグ",
+  "逆に才能ある",
+  "人生リセット推奨",
+  "説明不能",
+  "世界のエラー枠",
+  "何やってもズレてる",
+  "奇跡的に全部外す",
+  "お前、現実とズレてる"
+];
+
+const btn = document.getElementById("btn");
+
+// 📱 スマホでも逃げる（制御付き）
+function moveBtn() {
+  const padding = 80;
+
+  const maxX = window.innerWidth - padding;
+  const maxY = window.innerHeight - padding;
+
+  const x = Math.max(20, Math.random() * maxX);
+  const y = Math.max(120, Math.random() * maxY);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+// 🏃‍♂️ タップで逃げる
+btn.addEventListener("touchstart", moveBtn);
+btn.addEventListener("mouseover", moveBtn);
+
+// 💀 背景カオス（軽量化）
+setInterval(() => {
+  document.body.style.background =
+    "rgb(" +
+    Math.floor(Math.random()*255) + "," +
+    Math.floor(Math.random()*255) + "," +
+    Math.floor(Math.random()*255) + ")";
+}, 400);
+
+function roast() {
+  const name = document.getElementById("name").value || "名無し";
+  const result = document.getElementById("result");
+
+  result.textContent = "解析中...";
+
+  setTimeout(() => {
+    const r = Math.floor(Math.random() * roasts.length);
+    result.textContent = name + " → " + roasts[r];
+
+    // 💀 レア演出
+    if (Math.random() < 0.1) {
+      result.textContent = "⚠️ ERROR：存在が不安定";
+    }
+
+    // 📱 文字サイズバグ（軽く）
+    result.style.fontSize = (18 + Math.random()*20) + "px";
+
+  }, 600);
+}
+</script>
+
+</body>
+</html>
