@@ -76,7 +76,7 @@ let runCount = 0;
 let canPress = false;
 let unlocked = false;
 
-// 💀 クソ評価（完全版）
+// 💀 クソ評価（完成版）
 const ratings = [
   "存在そのものがチュートリアル未完了",
   "評価しようとしたAIがエラー吐いた",
@@ -105,53 +105,40 @@ function moveBtn() {
   const maxX = window.innerWidth - 120;
   const maxY = window.innerHeight - 200;
 
-  const x = Math.max(20, Math.random() * maxX);
-  const y = Math.max(120, Math.random() * maxY);
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
 
   btn.style.left = x + "px";
   btn.style.top = y + "px";
 }
 
-// 🏃‍♂️ 逃げるロジック
+// 🏃‍♂️ 逃げる処理
 function runAway() {
   if (unlocked) return;
 
   runCount++;
   counterText.textContent = `逃げられた回数：${runCount} / 10`;
 
-  // 10回目：一瞬希望
-  if (runCount >= 10 && !canPress) {
+  // 💀 10回で強制解放
+  if (runCount >= 10) {
     canPress = true;
-
-    result.textContent = "…今なら押せる気がする";
-
-    setTimeout(() => {
-      result.textContent = "やっぱり錯覚だったｗ";
-      canPress = false;
-      moveBtn();
-    }, 1200);
-
+    result.textContent = "…ボタンが諦めたようだ";
     return;
   }
 
   moveBtn();
 }
 
-// 📱 イベント
+// 📱 スマホ対応
 btn.addEventListener("mouseover", runAway);
 btn.addEventListener("touchstart", runAway);
 
-// 💀 押したとき（評価発動）
+// 💀 押したとき
 btn.addEventListener("click", () => {
   const name = document.getElementById("name").value || "名無し";
 
-  if (!canPress && runCount < 10) {
-    result.textContent = "まだその段階じゃない";
-    return;
-  }
-
   if (!canPress) {
-    result.textContent = "遅いｗ";
+    result.textContent = "まだ逃げられてる";
     return;
   }
 
@@ -159,14 +146,15 @@ btn.addEventListener("click", () => {
 
   const r = Math.floor(Math.random() * ratings.length);
 
-  result.textContent = name + " → " + ratings[r];
+  let text = name + " → " + ratings[r];
 
-  // 💀 追加バグ演出
+  // 💀 追加カオス演出
   if (Math.random() < 0.15) {
-    result.textContent = "⚠️ 評価不能：存在がシステム外です";
+    text = "⚠️ 評価不能：存在がシステム外です";
   }
 
-  // ボタン終了
+  result.textContent = text;
+
   btn.textContent = "終了";
   btn.style.left = "50%";
   btn.style.top = "65%";
